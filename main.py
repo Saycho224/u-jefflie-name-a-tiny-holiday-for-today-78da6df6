@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Write the Pocket Victory Day entry to the output directory."""
+"""Write the Pocket Victory Day entry to the output directory.
+
+The holiday line lives in entry.txt and is copied unchanged after
+gate validation, so the output never drifts between runs.
+"""
 import os
 from pathlib import Path
 
@@ -17,5 +21,6 @@ def main() -> None:
     (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
+# Only write the entry when run as a program.
 if __name__ == "__main__":
     main()
